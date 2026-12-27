@@ -289,6 +289,9 @@
   .rev summary{ cursor:pointer; font-size:14px; color:var(--clay); }
   .rev details p{ font-size:14px; color:var(--ink-60); margin-top:8px; }
   .rev-who{ font-size:13px; color:var(--ink-60); margin-top:12px; }
+  button.tag{ font-family:inherit; cursor:pointer; }
+  button.tag[aria-expanded="true"]{ background:var(--clay); border-color:var(--clay); color:#fff; }
+  .tag-info{ flex-basis:100%; margin:4px 0 0; font-size:15px; line-height:1.7; color:var(--ink-60); }
 </style>
 <script type="application/ld+json">
 {
@@ -415,9 +418,9 @@
           <h3>آلام الظهر والرقبة</h3>
         </div>
         <div class="svc-tags">
-          <span class="tag">انزلاق غضروفي</span>
-          <span class="tag">عرق النسا</span>
-          <span class="tag">خشونة الفقرات</span>
+          <button type="button" class="tag" aria-expanded="false" data-info="الغضروف اللي بين الفقرات بيبرز وممكن يضغط على العصب ويعمل ألم في الظهر أو الرقبة.">انزلاق غضروفي</button>
+          <button type="button" class="tag" aria-expanded="false" data-info="ألم بيمشي من أسفل الظهر لحد الرِجل بسبب ضغط أو التهاب في العصب.">عرق النسا</button>
+          <button type="button" class="tag" aria-expanded="false" data-info="تآكل في غضاريف ومفاصل العمود الفقري بيعمل ألم وتيبس.">خشونة الفقرات</button>
         </div>
       </div>
 
@@ -429,9 +432,9 @@
           <h3>إصابات الملاعب والرياضيين</h3>
         </div>
         <div class="svc-tags">
-          <span class="tag">تمزقات عضلية</span>
-          <span class="tag">التواءات المفاصل</span>
-          <span class="tag">تأهيل ما بعد الإصابة</span>
+          <button type="button" class="tag" aria-expanded="false" data-info="قطع جزئي أو كلي في ألياف العضلة بسبب شد أو حمل مفاجئ.">تمزقات عضلية</button>
+          <button type="button" class="tag" aria-expanded="false" data-info="إصابة في الأربطة لما المفصل يتلوي، زي التواء الكاحل.">التواءات المفاصل</button>
+          <button type="button" class="tag" aria-expanded="false" data-info="تمارين بترجع القوة والحركة بالتدريج قبل الرجوع للرياضة.">تأهيل ما بعد الإصابة</button>
         </div>
       </div>
 
@@ -443,9 +446,9 @@
           <h3>التأهيل بعد العمليات الجراحية</h3>
         </div>
         <div class="svc-tags">
-          <span class="tag">الركبة</span>
-          <span class="tag">الكتف</span>
-          <span class="tag">العمود الفقري</span>
+          <button type="button" class="tag" aria-expanded="false" data-info="تأهيل بعد عمليات زي الرباط الصليبي أو الغضروف أو تغيير المفصل.">الركبة</button>
+          <button type="button" class="tag" aria-expanded="false" data-info="استرجاع حركة وقوة الكتف بعد عمليات الأوتار أو الخلع.">الكتف</button>
+          <button type="button" class="tag" aria-expanded="false" data-info="تقوية عضلات الظهر والرجوع للحركة بأمان بعد عمليات الفقرات.">العمود الفقري</button>
         </div>
       </div>
 
@@ -457,9 +460,9 @@
           <h3>آلام المفاصل والعضلات</h3>
         </div>
         <div class="svc-tags">
-          <span class="tag">خشونة المفاصل</span>
-          <span class="tag">تيبس العضلات</span>
-          <span class="tag">التهابات المفاصل</span>
+          <button type="button" class="tag" aria-expanded="false" data-info="تآكل في غضروف المفصل بيعمل ألم مع الحركة، وأشهرها في الركبة.">خشونة المفاصل</button>
+          <button type="button" class="tag" aria-expanded="false" data-info="شد وصلابة في العضلة بتقلل الحركة وبتوجع.">تيبس العضلات</button>
+          <button type="button" class="tag" aria-expanded="false" data-info="ألم وورم وسخونة في المفصل ممكن تأثر على حركته.">التهابات المفاصل</button>
         </div>
       </div>
 
@@ -471,9 +474,9 @@
           <h3>التأهيل الحركي وتحسين الأداء</h3>
         </div>
         <div class="svc-tags">
-          <span class="tag">تمارين علاجية</span>
-          <span class="tag">تصحيح وضعية الجسم</span>
-          <span class="tag">تحسين الأداء الوظيفي</span>
+          <button type="button" class="tag" aria-expanded="false" data-info="تمارين متفصلة على حالتك لتقوية العضلات وتحسين الحركة.">تمارين علاجية</button>
+          <button type="button" class="tag" aria-expanded="false" data-info="علاج انحناء الظهر وميل الرقبة والقعدة الغلط.">تصحيح وضعية الجسم</button>
+          <button type="button" class="tag" aria-expanded="false" data-info="تدريب يساعدك تعمل أنشطة يومك زي المشي والسلم بسهولة.">تحسين الأداء الوظيفي</button>
         </div>
       </div>
       <div class="svc-group">
@@ -484,9 +487,9 @@
           <h3>التخسيس وأنظمة الدايت</h3>
         </div>
         <div class="svc-tags">
-          <span class="tag">أنظمة غذائية مخصصة لإنقاص الوزن</span>
-          <span class="tag">أجهزة تخسيس موضعي حديثة</span>
-          <span class="tag">متابعة دورية للوزن ونسبة الدهون</span>
+          <button type="button" class="tag" aria-expanded="false" data-info="نظام أكل على حسب وزنك وصحتك ويومك.">أنظمة غذائية مخصصة لإنقاص الوزن</button>
+          <button type="button" class="tag" aria-expanded="false" data-info="أجهزة بتستهدف دهون أماكن معينة كمساعد للنظام والحركة.">أجهزة تخسيس موضعي حديثة</button>
+          <button type="button" class="tag" aria-expanded="false" data-info="قياسات منتظمة لمتابعة التقدم وتعديل النظام.">متابعة دورية للوزن ونسبة الدهون</button>
         </div>
       </div>
     </div>
@@ -633,6 +636,18 @@ document.querySelectorAll('.rev-nav button').forEach(function(b){
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ set(60); return; }
   requestAnimationFrame(function f(t){ set(80*(1-Math.cos(t/5000*2*Math.PI))/2); requestAnimationFrame(f); });
 })();
+</script>
+<script>
+document.querySelectorAll('button.tag').forEach(function(t){
+  t.addEventListener('click',function(){
+    var box=t.parentNode, open=t.getAttribute('aria-expanded')==='true', p=box.querySelector('.tag-info');
+    box.querySelectorAll('button.tag').forEach(function(x){ x.setAttribute('aria-expanded','false'); });
+    if(p) p.remove();
+    if(open) return;
+    t.setAttribute('aria-expanded','true');
+    p=document.createElement('p'); p.className='tag-info'; p.setAttribute('aria-live','polite'); p.textContent=t.dataset.info; box.appendChild(p);
+  });
+});
 </script>
 </body>
 </html>
