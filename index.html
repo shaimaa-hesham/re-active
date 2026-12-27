@@ -297,6 +297,11 @@
   .pain-out{ min-height:128px; margin-top:16px; font-size:15px; }
   .pain-out p{ margin-bottom:12px; color:#0F2E2C; }
   .pain-out a[hidden]{ display:none; }
+  .pain-body svg{ display:block; width:100%; max-width:200px; margin:0 auto 14px; }
+  .spot{ cursor:pointer; } .spot .hit{ fill:transparent; } .spot .dot{ fill:#fff; stroke:var(--clay); stroke-width:3; }
+  .spot.on .dot{ fill:var(--clay); } .spot.on .hit{ fill:rgba(174,78,44,.25); }
+  .pain-out label{ display:block; font-size:13px; margin-bottom:4px; }
+  .pain-out textarea{ width:100%; box-sizing:border-box; font:15px 'Tajawal',sans-serif; padding:10px; border-radius:10px; border:1.5px solid var(--sand-line); margin-bottom:12px; resize:vertical; }
 </style>
 <script type="application/ld+json">
 {
@@ -384,23 +389,47 @@
     <div class="goniometer-wrap">
       <div class="pain">
         <h2>فين الألم؟</h2>
-        <div class="pain-btns"><button type="button" aria-pressed="false" data-t="بنقيّم حركة الرقبة ووضعية جسمك، ونعمل خطة جلسات تناسب حالتك." data-m="عندي ألم في الرقبة">الرقبة</button><button type="button" aria-pressed="false" data-t="آلام الظهر والانزلاق الغضروفي وعرق النسا، بنبدأ بتقييم وبعدين خطة علاج." data-m="عندي ألم في الظهر">الظهر</button><button type="button" aria-pressed="false" data-t="بنقيس مدى حركة الكتف، ونشتغل على الألم والحركة خطوة بخطوة." data-m="عندي ألم في الكتف">الكتف</button><button type="button" aria-pressed="false" data-t="خشونة وإصابات الركبة، وتأهيل ما بعد العمليات." data-m="عندي ألم في الركبة">الركبة</button><button type="button" aria-pressed="false" data-t="بنقيّم حركة الفك والعضلات المحيطة ونحدد الخطة المناسبة." data-m="عندي مشكلة في الفك">الفك</button><button type="button" aria-pressed="false" data-t="أنظمة تغذية علاجية وأجهزة تخسيس موضعي مع متابعة دورية." data-m="مهتم بالتخسيس">تخسيس</button></div>
+        <div class="pain-body">
+        <svg viewBox="0 0 200 370" aria-label="مجسم للجسم">
+          <g fill="#E4D9C3" stroke="#E4D9C3" stroke-linecap="round">
+            <circle cx="100" cy="32" r="23" stroke="none"/>
+            <path d="M92 52h16v20H92z" stroke="none"/>
+            <path d="M66 74q34-10 68 0l-10 70 6 48H70l6-48z" stroke="none"/>
+            <path d="M68 86L48 142 38 196M132 86l20 56 10 54" fill="none" stroke-width="17"/>
+            <path d="M85 190l-2 80-3 78M115 190l2 80 3 78" fill="none" stroke-width="24"/>
+          </g><g class="spot" role="button" tabindex="0" data-n="الفك" aria-label="الفك"><circle class="hit" cx="100" cy="48" r="13"/><circle class="dot" cx="100" cy="48" r="6.5"/></g><g class="spot" role="button" tabindex="0" data-n="الرقبة" aria-label="الرقبة"><circle class="hit" cx="100" cy="66" r="13"/><circle class="dot" cx="100" cy="66" r="6.5"/></g><g class="spot" role="button" tabindex="0" data-n="الكتف" aria-label="الكتف"><circle class="hit" cx="68" cy="86" r="13"/><circle class="dot" cx="68" cy="86" r="6.5"/></g><g class="spot" role="button" tabindex="0" data-n="الكتف" aria-label="الكتف"><circle class="hit" cx="132" cy="86" r="13"/><circle class="dot" cx="132" cy="86" r="6.5"/></g><g class="spot" role="button" tabindex="0" data-n="الظهر" aria-label="الظهر"><circle class="hit" cx="100" cy="150" r="13"/><circle class="dot" cx="100" cy="150" r="6.5"/></g><g class="spot" role="button" tabindex="0" data-n="الركبة" aria-label="الركبة"><circle class="hit" cx="83" cy="270" r="13"/><circle class="dot" cx="83" cy="270" r="6.5"/></g><g class="spot" role="button" tabindex="0" data-n="الركبة" aria-label="الركبة"><circle class="hit" cx="117" cy="270" r="13"/><circle class="dot" cx="117" cy="270" r="6.5"/></g>
+        </svg>
+      </div>
+      <div class="pain-btns"><button type="button" aria-pressed="false" data-t="أنظمة تغذية علاجية وأجهزة تخسيس موضعي مع متابعة دورية." data-m="مهتم بالتخسيس" data-n="تخسيس">تخسيس</button><button type="button" aria-pressed="false" data-t="بنقيّم حركة الرقبة ووضعية جسمك، ونعمل خطة جلسات تناسب حالتك." data-m="عندي ألم في الرقبة" data-n="الرقبة">الرقبة</button><button type="button" aria-pressed="false" data-t="آلام الظهر والانزلاق الغضروفي وعرق النسا، بنبدأ بتقييم وبعدين خطة علاج." data-m="عندي ألم في الظهر" data-n="الظهر">الظهر</button><button type="button" aria-pressed="false" data-t="بنقيس مدى حركة الكتف، ونشتغل على الألم والحركة خطوة بخطوة." data-m="عندي ألم في الكتف" data-n="الكتف">الكتف</button><button type="button" aria-pressed="false" data-t="خشونة وإصابات الركبة، وتأهيل ما بعد العمليات." data-m="عندي ألم في الركبة" data-n="الركبة">الركبة</button><button type="button" aria-pressed="false" data-t="بنقيّم حركة الفك والعضلات المحيطة ونحدد الخطة المناسبة." data-m="عندي مشكلة في الفك" data-n="الفك">الفك</button></div>
         <div class="pain-out" aria-live="polite">
-          <p>اختار من فوق عشان تعرف نقدر نساعدك إزاي.</p>
-          <a class="btn btn-primary" target="_blank" rel="noopener" hidden>احجز على واتساب</a>
+          <p>دوس على مكان الألم عشان تعرف نقدر نساعدك إزاي.</p>
+          <label for="pain-note">اكتب نبذة عن حالتك (اختياري)</label>
+          <textarea id="pain-note" rows="2" maxlength="300" placeholder="مثلًا: الألم بقاله أسبوعين"></textarea>
+          <a class="btn btn-primary" target="_blank" rel="noopener">احجز على واتساب</a>
         </div>
       </div>
     </div>
 <script>
-document.querySelectorAll('.pain-btns button').forEach(function(b){
-  b.addEventListener('click',function(){
-    document.querySelectorAll('.pain-btns button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
-    var o=document.querySelector('.pain-out'), a=o.querySelector('a');
-    o.querySelector('p').textContent=b.dataset.t;
-    a.href='https://wa.me/201032322399?text='+encodeURIComponent('السلام عليكم، '+b.dataset.m+' وعايز أحجز جلسة تقييم');
-    a.hidden=false;
+(function(){
+  var btns=document.querySelectorAll('.pain-btns button'), spots=document.querySelectorAll('.spot'),
+      out=document.querySelector('.pain-out'), link=out.querySelector('a'), note=document.getElementById('pain-note'), current=null;
+  function update(){
+    var msg='السلام عليكم، '+(current?current.dataset.m+' و':'')+'عايز أحجز جلسة تقييم';
+    if(note.value.trim()) msg+='\nنبذة عن الحالة: '+note.value.trim();
+    link.href='https://wa.me/201032322399?text='+encodeURIComponent(msg);
+  }
+  function pick(n){
+    btns.forEach(function(x){ var on=x.dataset.n===n; x.setAttribute('aria-pressed',on); if(on) current=x; });
+    spots.forEach(function(g){ g.classList.toggle('on',g.dataset.n===n); });
+    out.querySelector('p').textContent=current.dataset.t; update();
+  }
+  btns.forEach(function(b){ b.addEventListener('click',function(){ pick(b.dataset.n); }); });
+  spots.forEach(function(g){
+    g.addEventListener('click',function(){ pick(g.dataset.n); });
+    g.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(g.dataset.n); } });
   });
-});
+  note.addEventListener('input',update); update();
+})();
 </script>
   </div>
 </section>
