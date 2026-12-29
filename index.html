@@ -102,7 +102,7 @@
     pointer-events:none;
   }
   .hero-grid{
-    display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:center;
+    display:grid; grid-template-columns:.9fr 1.1fr; gap:40px; align-items:center;
     position:relative; z-index:2;
   }
   .doctor-badge{
@@ -126,10 +126,10 @@
   .btn-ghost{ border-color:rgba(241,236,222,.35); color:var(--bone); }
   .btn-ghost:hover{ border-color:var(--bone); background:rgba(241,236,222,.06); }
 
-  .goniometer-wrap{ position:relative; display:flex; align-items:center; justify-content:center; }
-  .goniometer-wrap svg{ width:100%; max-width:460px; height:auto; }
+  .goniometer-wrap{ position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .goniometer-wrap svg{ width:100%; max-width:640px; height:auto; }
   .rom-readout{
-    position:absolute; bottom:-14%; left:38%;
+    margin-top:12px;
     background:rgba(241,236,222,.08); border:1px solid rgba(241,236,222,.18);
     border-radius:14px; padding:12px 16px; text-align:center;
     backdrop-filter:blur(4px);
@@ -380,29 +380,30 @@
       </div>
     </div>
     <div class="goniometer-wrap">
-      <svg viewBox="0 0 440 390" role="img" aria-label="أخصائية علاج طبيعي بتساعد مريض في تمرين فرد الركبة داخل عيادة RE-active">
-        <!-- clinic room -->
-        <rect x="8" y="8" width="424" height="330" rx="26" fill="#F1ECDE" opacity=".05"/>
-        <path d="M8 338H432" stroke="#8FA6A2" stroke-width="3" opacity=".5"/>
-        <g>
-          <rect x="222" y="26" width="190" height="112" rx="14" fill="#F8F5EC" stroke="#AE4E2C" stroke-width="3"/>
-          <image id="wallLogo" x="247" y="33" width="140" height="66" preserveAspectRatio="xMidYMid meet"/>
-          <text x="317" y="122" text-anchor="middle" direction="ltr" font-family="'El Messiri',serif" font-size="19" font-weight="700" fill="#10302D">RE-active Clinic</text>
-        </g>
-        <g fill="#6E9B6A"><ellipse cx="38" cy="282" rx="10" ry="26" transform="rotate(-28 38 282)"/><ellipse cx="50" cy="272" rx="10" ry="32"/><ellipse cx="62" cy="284" rx="10" ry="25" transform="rotate(28 62 284)"/></g>
-        <path d="M32 302H68L62 336H38Z" fill="#AE4E2C"/>
-        <!-- therapist on a stool -->
-        <g transform="translate(18 0)" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <path d="M366 288H412M389 290V334" stroke="#8FA6A2" stroke-width="7"/>
-          <path d="M388 276H346V328H334" stroke="#4F6F6A" stroke-width="22"/>
-          <path d="M386 270L376 214" stroke="#7FB5A8" stroke-width="34"/>
-          <circle cx="371" cy="177" r="20" fill="#F1ECDE"/>
-          <path d="M353 172C354 152 388 150 392 176C380 172 366 168 353 172Z" fill="#6B3F2E"/>
-          <circle cx="393" cy="164" r="9" fill="#6B3F2E"/>
-        </g>
-        <g fill="none" stroke="#8FA6A2" stroke-width="7" stroke-linecap="round" opacity=".45">
-          <path d="M82 92V232H212M96 232V330M198 232V330"/>
-        </g>
+      <svg id="clinicScene" viewBox="0 -40 690 395" role="img" aria-label="مشهد متحرك لعيادة RE-active: مريض بيعمل تمرين للركبة، والأخصائية على مكتبها بتتكلم مع مريضة تانية">
+        <rect x="4" y="-36" width="682" height="374" rx="26" fill="#F1ECDE" opacity=".05"/>
+        <path d="M4 338H686" stroke="#8FA6A2" stroke-width="3" opacity=".5"/>
+        <!-- logo sign -->
+        <rect x="248" y="-20" width="180" height="108" rx="14" fill="#F8F5EC" stroke="#AE4E2C" stroke-width="3"/>
+        <image id="wallLogo" x="273" y="-14" width="130" height="64" preserveAspectRatio="xMidYMid meet"/>
+        <text x="338" y="74" text-anchor="middle" direction="ltr" font-family="'El Messiri',serif" font-size="18" font-weight="700" fill="#10302D">RE-active Clinic</text>
+        <!-- wall shelf: massage balls and dumbbells -->
+        <path d="M486 20H606" stroke="#8FA6A2" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="501" cy="6" r="11" fill="#7FB5A8"/><circle cx="525" cy="8" r="9" fill="#AE4E2C"/>
+        <g stroke="#F1ECDE" stroke-linecap="round"><path d="M550 8H590" stroke-width="5"/><path d="M550 0V16M558 -2V18M582 -2V18M590 0V16" stroke-width="6"/></g>
+        <!-- clock -->
+        <circle cx="648" cy="6" r="22" fill="#F8F5EC" stroke="#AE4E2C" stroke-width="3"/>
+        <path d="M648 6V-9" stroke="#10302D" stroke-width="2.5" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0 648 6" to="360 648 6" dur="12s" repeatCount="indefinite"/></path>
+        <path d="M648 6H658" stroke="#10302D" stroke-width="3" stroke-linecap="round"/>
+        <!-- cavitation machine -->
+        <path d="M42 214V328M24 332H62" stroke="#8FA6A2" stroke-width="6" stroke-linecap="round"/>
+        <rect x="16" y="160" width="54" height="56" rx="8" fill="#F8F5EC"/>
+        <rect x="23" y="167" width="40" height="24" rx="4" fill="#10302D"/>
+        <path d="M27 180h7l4-8l6 15l4-7h11" fill="none" stroke="#7FE0C8" stroke-width="2"><animate attributeName="opacity" values="1;.3;1" dur="1.2s" repeatCount="indefinite"/></path>
+        <circle cx="33" cy="203" r="4" fill="#AE4E2C"/><circle cx="52" cy="203" r="4" fill="#6E9B6A"/>
+        <path d="M70 196Q84 230 62 250" fill="none" stroke="#8FA6A2" stroke-width="3"/><rect x="54" y="246" width="13" height="26" rx="6" fill="#AE4E2C"/>
+        <!-- patient on chair -->
+        <g fill="none" stroke="#8FA6A2" stroke-width="7" stroke-linecap="round" opacity=".6"><path d="M82 92V232H212M96 232V330M198 232V330"/></g>
         <g stroke="#F1ECDE" stroke-linecap="round" fill="none">
           <circle cx="126" cy="72" r="27" fill="#F1ECDE" stroke="none"/>
           <path d="M122 126L122 205" stroke-width="42"/>
@@ -414,8 +415,48 @@
           <path d="M244 325H274" stroke="#F1ECDE" stroke-width="20" stroke-linecap="round" fill="none"/>
         </g>
         <circle cx="244" cy="210" r="13" fill="#AE4E2C" stroke="#F1ECDE" stroke-width="4"/>
-        <path id="arm" d="M392 222Q336 290 244 290" fill="none" stroke="#7FB5A8" stroke-width="13" stroke-linecap="round"/>
-        <circle id="hand" cx="244" cy="290" r="10" fill="#F1ECDE" stroke="#10302D" stroke-width="2"/>
+        <!-- TENS unit -->
+        <path d="M145 278C140 250 180 250 186 214M160 278C170 255 212 252 214 214" fill="none" stroke="#E8B44A" stroke-width="2.5"/>
+        <rect x="177" y="200" width="18" height="13" rx="4" fill="#E8B44A" stroke="#10302D" stroke-width="2"><animate attributeName="opacity" values="1;.35;1" dur="1s" begin="0s" repeatCount="indefinite"/></rect><rect x="205" y="200" width="18" height="13" rx="4" fill="#E8B44A" stroke="#10302D" stroke-width="2"><animate attributeName="opacity" values="1;.35;1" dur="1s" begin=".5s" repeatCount="indefinite"/></rect>
+        <rect x="120" y="276" width="56" height="38" rx="7" fill="#F8F5EC"/>
+        <rect x="127" y="282" width="28" height="14" rx="3" fill="#10302D"/><circle cx="166" cy="290" r="5" fill="#AE4E2C"/>
+        <circle cx="134" cy="305" r="3" fill="#6E9B6A"><animate attributeName="opacity" values="1;.1;1" dur=".8s" repeatCount="indefinite"/></circle>
+        <path d="M128 314V334M168 314V334" stroke="#8FA6A2" stroke-width="5" stroke-linecap="round"/>
+        <!-- exercise ball -->
+        <circle cx="383" cy="309" r="28" fill="#7FB5A8"/><path d="M361 297Q383 285 405 297" fill="none" stroke="#F1ECDE" stroke-width="3" opacity=".7"/>
+        <!-- doctor at her desk -->
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M414 215V290H452M433 292V333" stroke="#8FA6A2" stroke-width="7"/>
+          <path d="M436 278H478V328H490" stroke="#4F6F6A" stroke-width="20"/>
+          <path d="M437 272V222" stroke="#7FB5A8" stroke-width="32"/>
+          <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0;0 0;0 0" dur="6s" begin="0s" repeatCount="indefinite"/>
+            <circle cx="440" cy="185" r="20" fill="#F1ECDE"/>
+            <path d="M421 184C418 158 457 156 461 180C450 176 436 174 421 184Z" fill="#6B3F2E"/><circle cx="419" cy="174" r="9" fill="#6B3F2E"/>
+          </g>
+          <path stroke="#7FB5A8" stroke-width="13" d="M442 222Q458 262 494 240">
+            <animate attributeName="d" dur="6s" repeatCount="indefinite" keyTimes="0;.12;.24;.36;.48;1" values="M442 222Q458 262 494 240;M442 222Q472 250 492 214;M442 222Q462 260 498 232;M442 222Q472 250 492 214;M442 222Q458 262 494 240;M442 222Q458 262 494 240"/>
+          </path>
+          <!-- second patient -->
+          <path d="M636 215V290H598M617 292V333" stroke="#8FA6A2" stroke-width="7"/>
+          <path d="M612 278H578V328H566" stroke="#8C6A55" stroke-width="20"/>
+          <path d="M612 272V222" stroke="#D98E5F" stroke-width="32"/>
+          <g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 0;0 -3;0 0" dur="6s" begin="0s" repeatCount="indefinite"/>
+            <circle cx="609" cy="185" r="20" fill="#F1ECDE"/><path d="M590 178C595 156 634 160 628 192C624 176 608 170 590 178Z" fill="#2E2A28"/>
+          </g>
+          <path stroke="#D98E5F" stroke-width="13" d="M607 222Q592 260 562 245">
+            <animate attributeName="d" dur="6s" repeatCount="indefinite" keyTimes="0;.5;.64;.78;.92;1" values="M607 222Q592 260 562 245;M607 222Q592 260 562 245;M607 222Q576 248 562 220;M607 222Q590 258 556 236;M607 222Q592 260 562 245;M607 222Q592 260 562 245"/>
+          </path>
+        </g>
+        <!-- desk and laptop -->
+        <rect x="474" y="248" width="104" height="12" rx="5" fill="#C9A27E"/>
+        <path d="M486 260V334M566 260V334" stroke="#C9A27E" stroke-width="7" stroke-linecap="round"/>
+        <path d="M504 246H536L544 218H512Z" fill="#8FA6A2"/><rect x="496" y="244" width="40" height="5" rx="2" fill="#8FA6A2"/>
+        <path d="M556 248v-14h12v14" fill="#F8F5EC"/>
+        <g opacity="1"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.45;.5;.95;1" dur="6s" repeatCount="indefinite"/><rect x="452" y="108" width="62" height="34" rx="17" fill="#F8F5EC"/><path d="M460 138l8 14l8 -13Z" fill="#F8F5EC"/><circle cx="468" cy="125" r="4" fill="#AE4E2C"><animate attributeName="opacity" values=".2;1;.2" dur=".9s" begin="0.0s" repeatCount="indefinite"/></circle><circle cx="482" cy="125" r="4" fill="#AE4E2C"><animate attributeName="opacity" values=".2;1;.2" dur=".9s" begin="0.2s" repeatCount="indefinite"/></circle><circle cx="496" cy="125" r="4" fill="#AE4E2C"><animate attributeName="opacity" values=".2;1;.2" dur=".9s" begin="0.4s" repeatCount="indefinite"/></circle></g>
+        <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.45;.5;.95;1" dur="6s" repeatCount="indefinite"/><rect x="564" y="108" width="62" height="34" rx="17" fill="#F8F5EC"/><path d="M596 138l8 14l8 -13Z" fill="#F8F5EC"/><circle cx="580" cy="125" r="4" fill="#AE4E2C"><animate attributeName="opacity" values=".2;1;.2" dur=".9s" begin="0.0s" repeatCount="indefinite"/></circle><circle cx="594" cy="125" r="4" fill="#AE4E2C"><animate attributeName="opacity" values=".2;1;.2" dur=".9s" begin="0.2s" repeatCount="indefinite"/></circle><circle cx="608" cy="125" r="4" fill="#AE4E2C"><animate attributeName="opacity" values=".2;1;.2" dur=".9s" begin="0.4s" repeatCount="indefinite"/></circle></g>
+        <!-- plant -->
+        <g fill="#6E9B6A"><ellipse cx="660" cy="284" rx="8" ry="22" transform="rotate(-25 660 284)"/><ellipse cx="668" cy="276" rx="8" ry="28"/><ellipse cx="676" cy="286" rx="8" ry="20" transform="rotate(25 676 286)"/></g>
+        <path d="M655 304H681L677 336H659Z" fill="#AE4E2C"/>
       </svg>
       <div class="rom-readout">
         <div class="deg" id="kneeDeg">90°</div>
@@ -655,15 +696,10 @@ document.querySelectorAll('.rev-nav button').forEach(function(b){
 
 <script>
 (function(){
-  var shin=document.getElementById('shin'), out=document.getElementById('kneeDeg'),
-      arm=document.getElementById('arm'), hand=document.getElementById('hand');
+  var shin=document.getElementById('shin'), out=document.getElementById('kneeDeg');
   document.getElementById('wallLogo').setAttribute('href', document.querySelector('.logo .mark').src);
-  function set(a){ shin.setAttribute('transform','rotate('+(-a)+' 244 210)'); out.textContent=Math.round(90+a)+'°';
-    // therapist's hand follows the lower leg
-    var r=a*Math.PI/180, x=244+82*Math.sin(r), y=210+82*Math.cos(r);
-    hand.setAttribute('cx',x); hand.setAttribute('cy',y);
-    arm.setAttribute('d','M392 222Q'+((392+x)/2+6)+' '+(y+26)+' '+x+' '+y); }
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ set(60); return; }
+  function set(a){ shin.setAttribute('transform','rotate('+(-a)+' 244 210)'); out.textContent=Math.round(90+a)+'°';}
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ document.getElementById('clinicScene').pauseAnimations(); set(60); return; }
   requestAnimationFrame(function f(t){ set(80*(1-Math.cos(t/5000*2*Math.PI))/2); requestAnimationFrame(f); });
 })();
 </script>
