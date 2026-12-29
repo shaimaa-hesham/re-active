@@ -396,10 +396,13 @@
         <path d="M486 20H606" stroke="#8FA6A2" stroke-width="6" stroke-linecap="round"/>
         <circle cx="501" cy="6" r="11" fill="#7FB5A8"/><circle cx="525" cy="8" r="9" fill="#AE4E2C"/>
         <g stroke="#F1ECDE" stroke-linecap="round"><path d="M550 8H590" stroke-width="5"/><path d="M550 0V16M558 -2V18M582 -2V18M590 0V16" stroke-width="6"/></g>
-        <!-- clock -->
+        <!-- clock: Cairo time -->
         <circle cx="648" cy="6" r="22" fill="#F8F5EC" stroke="#AE4E2C" stroke-width="3"/>
-        <path d="M648 6V-9" stroke="#10302D" stroke-width="2.5" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0 648 6" to="360 648 6" dur="12s" repeatCount="indefinite"/></path>
-        <path d="M648 6H658" stroke="#10302D" stroke-width="3" stroke-linecap="round"/>
+        <path d="M648 -12v4M648 20v4M630 6h4M662 6h4" stroke="#10302D" stroke-width="2"/>
+        <path id="hrHand" d="M648 6V-5" stroke="#10302D" stroke-width="3.5" stroke-linecap="round"/>
+        <path id="minHand" d="M648 6V-10" stroke="#10302D" stroke-width="2.5" stroke-linecap="round"/>
+        <path id="secHand" d="M648 9V-11" stroke="#AE4E2C" stroke-width="1.2" stroke-linecap="round"/>
+        <circle cx="648" cy="6" r="2.5" fill="#AE4E2C"/>
         <!-- cavitation machine -->
         <path d="M42 214V328M24 332H62" stroke="#8FA6A2" stroke-width="6" stroke-linecap="round"/>
         <rect x="16" y="160" width="54" height="56" rx="8" fill="#F8F5EC"/>
@@ -715,6 +718,19 @@ document.querySelectorAll('button.tag').forEach(function(t){
     p=document.createElement('p'); p.className='tag-info'; p.setAttribute('aria-live','polite'); p.textContent=t.dataset.info; box.appendChild(p);
   });
 });
+</script>
+<script>
+(function(){
+  var f=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'});
+  function turn(id,deg){ document.getElementById(id).setAttribute('transform','rotate('+deg+' 648 6)'); }
+  function tick(){
+    var t={}; f.formatToParts(new Date()).forEach(function(p){ t[p.type]=+p.value; });
+    turn('hrHand',(t.hour%12)*30+t.minute/2);
+    turn('minHand',t.minute*6+t.second/10);
+    turn('secHand',t.second*6);
+  }
+  tick(); setInterval(tick,1000);
+})();
 </script>
 </body>
 </html>
