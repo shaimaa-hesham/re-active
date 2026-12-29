@@ -102,7 +102,7 @@
     pointer-events:none;
   }
   .hero-grid{
-    display:grid; grid-template-columns:.9fr 1.1fr; gap:40px; align-items:center;
+    display:grid; grid-template-columns:.75fr 1.25fr; gap:40px; align-items:center;
     position:relative; z-index:2;
   }
   .doctor-badge{
@@ -126,8 +126,9 @@
   .btn-ghost{ border-color:rgba(241,236,222,.35); color:var(--bone); }
   .btn-ghost:hover{ border-color:var(--bone); background:rgba(241,236,222,.06); }
 
+  .hero .wrap{ max-width:1400px; }
   .goniometer-wrap{ position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; }
-  .goniometer-wrap svg{ width:100%; max-width:640px; height:auto; }
+  .goniometer-wrap svg{ width:100%; max-width:none; height:auto; }
   .rom-readout{
     margin-top:12px;
     background:rgba(241,236,222,.08); border:1px solid rgba(241,236,222,.18);
@@ -295,6 +296,7 @@
   /* spine-shaped mouse pointer */
   html, body{ cursor:url("data:image/png;base64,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") 16 1, auto; }
   a[href], button, summary, select, [role="button"]{ cursor:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAABmJLR0QA/wD/AP+gvaeTAAAIhklEQVRogdWae1jUVRrHP2dkBoa7IBchQFDJvKKBqKsJsmaalWJmmpUJtms9Pe3W1rpprfiYbRcx130ML0uFpZnaauWz6mp5fSQtrWjDkEBAcWAYGG5ydd79g1EZEMJRoP3+9Zvf77zv+X5mfuec95xn4P9cqq0HItIbiAOGA+VANrBDKVXXtRZvUCKiFZElInJJWqtAROZ2t8d2JSIpIiKn04/JosS5Mj16iMyJjZZXn39azmVniYhYRGROd/u8IptXSEQeBLbt+WQra5YtQaPREBTkT31dAxcNRvQuLrz+z830HTDwMvC4UurD7rN+HYnIrjJTiUwbOUhmjxsuGbvfkfKMnVKesVP2bFgqU4eHy8PjoyTnp0wRkUYReaS7PWuuXIiIBhj//Ynj1NfVcf99sQQH977acPSoCBKeiKey3MxLTz5GbtaZHsD73Q2haXYtgKa+vh4AF1fnVo0nxI5iQcJMKivMLEqcS/aPP3Q7xFUApZQA+X6BtwFQVFRy3YDYmJEkzJtBdWUFLz81v9t/CU2Lz7WOjk5NF7VtT/dxE0aR8MSMX8Xr1BLgorevHwAlJnO7gb8WiJYAGV4+vgQEhZCRkYWxpKzd4LgJo0ic370QLQHSlFLEP55IbW0di15K5vCRk+0mmBDbvRCtaiER+QB4ZN/O7ax/czk11dVE3TmYhIQH8XB3bTPRF1+mszF1B24enqxYn0Zo+IAuWeyuB6AHVgMLigovsOqVP5Px9Ve4u7uSOH8GUZFD2kz25cETbEjdhourO6+mvEe/gYM7HaK9ajQeSBERn72fbGX9myuoq60heuQwFiTMwMWl9TrRDsTzQCFwDshUSlV1OoAVwg9YD9yfn5PNyiUvkP3jD3h792Thkw8xaFD/jkI0f2wBPgaWKaUyOxWgGchMYF1jY2PPzSlr2P7uOiwi3HP3b3h41hR0Wm2rmOZjYsTosZiMxfS+LYiBwyOJnXI/DlrtZWC+Uiqt0wGsECHAe0DMme+/JfnlF7mQl0tggC9PLZxNWGhQmxAiYnPfLyCQxclrr1S1s5RSOzodgGsF37PAirraGqfUVW+w++MP0SjF9Gm/JX76RJSyTWkwGHFwcMCzpwfFRSUc+CKdPfuO4uzqRvKmbQSGhF4AwpVSlzodoBnIQCANuPN0+jHeWvwnzKYSXl/xHMHBAb8Yf+jI16Ss+4jRsRNZsmotwFNKqXfs8dJyIeuQlFI/AqOB/RHRY9BqdTjpHfHv7dOh+PHjIukbFkz6oQPU1tQAjLTHB/YC0ATRADhfLMjDaChkeMTA6w7mttS3bxBisVCYfw4g3F4fdgOIyARgzLH9ewHoF9Z6ELenstJyALx8fLGuEXbJbgBgooiw/b0NeHi4ERvT8begsLCY099mEtK3P55e3gD/tdfEzQCElZeaqKooZ+AdfdHrnToUVHDewJsrU2m8fJkn/vAiQC2Qaq8JB3sDAbOLmzuOTnry8wu5bLHQQ2P7fZSVVZCTex6jsRSjsZSc3AKyzuZhsViY8/tniBoXA/C2UirfXhN2TaM0jYEZwPbVSS+x71/biIocwswHJ+Ht5cHPOQXs3XeUU6czbRYxpdEwYEgEsxYsJGpsDMAB4N6bOe27GQAn4HjNpUsRSc8sIOObE63a3D44gmHR0QSF9qN3UDDBYf1wcXNv3qQBSAFeVErVdikATRD9gSNisfgd3b+HE4e/pKaqiqrKCi5eKKDEcLGpE42GsPABhN1+BzlZZ6iurCAgKIRJ8Q8xduJkgKNArFKqsUsBrBDewFvAHECXuup1dry/EScnR8LD+6DXO1JqKudc3gUaGhrR6bS4u7tiMpkREeIfSyDhuUUASUqppV0O0AwkvaTIED1v8ngC/HvxystP4+7mcvV5fX0DBoMRf38fdDotBoOR5Lffp+C8gTdStzBoRGQREKiUunwj/d7MNNrcvAaIPHnkIGKxMGXyXTbmAXQ6LcHBAeh0Tau1v78P8+bFA3B4724AP2DYjfZ9SwAAL6CH2dR0GObj49WhoNsCm45wzKWmK7fa3nS3oVsFYAbqrGUBBoPpFwOwltoAPXtdLQIbbrTjWwJgnT2+GzFmHA5aLZ/t/oIyc+UvxpnLmtpcOJeDWCwAS0TkhsZlD7tdt9DSpUsvubi6zQBIP3SQQ4dPUl1VTVlZBVln8ygtNRMY4GcTE9Dbl7PZeXz7zWkctDoGj4jqD9QkJSUd62i/t3IW6gHsBKZ+tiWNTWtXU11ZYdNmzuyp3HdvjM298ooq/rI4mYqKalas38TgO6MagRilVIcgbhmAFcLZWpjNqq+r44dTJykpMqCUIu0fyZQai3lk9lSmtoDIPJPDqytS8PDuxZqtn+Lp5X0eGK6Uuv4ReWcBNAOJA+YBdwH+gK4w/xyLEudiKi5i1szJTHsgziZm5679bN22h2EjR7M85V00mh6ngEetu782datmIRsppQ4opR5VSoUopRyBaQHBfepf27AJLx9ftm77N5/vPmgT88B9cQwdejvfnTjO35MWU11VOQLYaa25uhagpZRSu4CHAkNC6/+28QO8fHzZ/NFuCguLr7XRKJ5eOIc+fQL5z64drFzyAkB/4I/t5e4SAK5B/C4wJJSI6DGICFqt7XbE3c2F5cueZfCg/nx18AClxmKAoe3l7TIAqw4ABIaEAvDVyYzrNqqvb0BpNGiaNkj69hLezI7shqWUKhCRrydNnxn52ZY0Nm/5nJ/O5OKk1+HsrKenpxunTmdyNjuPsRPvwdO7F8Dn7ebsMvdWiUgssC8364zDqr8u4udM2/28Uopxd0/h2aWv4aTX5wJDlFLVbeXrcgCaIGYDGwFno+EiFouFSnMZ5lITQWH98AsIBMgF4pRSue3l6hYAmiCCgETrv2G0gA/gaTX+KbC+I3vl/wHPe5zVeK2rMAAAAABJRU5ErkJggg==") 7 6, pointer !important; }
+  @media (max-width:900px){ .hero .goniometer-wrap{ margin-inline:-14px; } }
 </style>
 <script type="application/ld+json">
 {
@@ -383,6 +385,9 @@
       <svg id="clinicScene" viewBox="0 -40 690 395" role="img" aria-label="مشهد متحرك لعيادة RE-active: مريض بيعمل تمرين للركبة، والأخصائية على مكتبها بتتكلم مع مريضة تانية">
         <rect x="4" y="-36" width="682" height="374" rx="26" fill="#F1ECDE" opacity=".05"/>
         <path d="M4 338H686" stroke="#8FA6A2" stroke-width="3" opacity=".5"/>
+        <rect x="120" y="-26" width="112" height="66" rx="14" fill="#10302D" stroke="#8FA6A2" stroke-width="1.5"/>
+        <text id="kneeDeg" x="176" y="8" text-anchor="middle" direction="ltr" font-family="'IBM Plex Sans Arabic',sans-serif" font-size="30" font-weight="600" fill="#F1ECDE">90°</text>
+        <text x="176" y="30" text-anchor="middle" direction="rtl" font-family="'Tajawal',sans-serif" font-size="14" fill="#F1ECDE" opacity=".75">مدى الحركة</text>
         <!-- logo sign -->
         <rect x="248" y="-20" width="180" height="108" rx="14" fill="#F8F5EC" stroke="#AE4E2C" stroke-width="3"/>
         <image id="wallLogo" x="273" y="-14" width="130" height="64" preserveAspectRatio="xMidYMid meet"/>
@@ -458,10 +463,6 @@
         <g fill="#6E9B6A"><ellipse cx="660" cy="284" rx="8" ry="22" transform="rotate(-25 660 284)"/><ellipse cx="668" cy="276" rx="8" ry="28"/><ellipse cx="676" cy="286" rx="8" ry="20" transform="rotate(25 676 286)"/></g>
         <path d="M655 304H681L677 336H659Z" fill="#AE4E2C"/>
       </svg>
-      <div class="rom-readout">
-        <div class="deg" id="kneeDeg">90°</div>
-        <div class="lbl">مدى الحركة المُسجَّل</div>
-      </div>
     </div>
   </div>
 </section>
