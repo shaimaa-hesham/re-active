@@ -127,9 +127,9 @@
   .btn-ghost:hover{ border-color:var(--bone); background:rgba(241,236,222,.06); }
 
   .goniometer-wrap{ position:relative; display:flex; align-items:center; justify-content:center; }
-  .goniometer-wrap svg{ width:100%; max-width:420px; height:auto; }
+  .goniometer-wrap svg{ width:100%; max-width:460px; height:auto; }
   .rom-readout{
-    position:absolute; bottom:-4%; right:4%;
+    position:absolute; bottom:-14%; left:38%;
     background:rgba(241,236,222,.08); border:1px solid rgba(241,236,222,.18);
     border-radius:14px; padding:12px 16px; text-align:center;
     backdrop-filter:blur(4px);
@@ -380,7 +380,26 @@
       </div>
     </div>
     <div class="goniometer-wrap">
-      <svg viewBox="0 0 420 380" role="img" aria-label="تمرين فرد الركبة">
+      <svg viewBox="0 0 440 390" role="img" aria-label="أخصائية علاج طبيعي بتساعد مريض في تمرين فرد الركبة داخل عيادة RE-active">
+        <!-- clinic room -->
+        <rect x="8" y="8" width="424" height="330" rx="26" fill="#F1ECDE" opacity=".05"/>
+        <path d="M8 338H432" stroke="#8FA6A2" stroke-width="3" opacity=".5"/>
+        <g>
+          <rect x="222" y="26" width="190" height="112" rx="14" fill="#F8F5EC" stroke="#AE4E2C" stroke-width="3"/>
+          <image id="wallLogo" x="247" y="33" width="140" height="66" preserveAspectRatio="xMidYMid meet"/>
+          <text x="317" y="122" text-anchor="middle" direction="ltr" font-family="'El Messiri',serif" font-size="19" font-weight="700" fill="#10302D">RE-active Clinic</text>
+        </g>
+        <g fill="#6E9B6A"><ellipse cx="38" cy="282" rx="10" ry="26" transform="rotate(-28 38 282)"/><ellipse cx="50" cy="272" rx="10" ry="32"/><ellipse cx="62" cy="284" rx="10" ry="25" transform="rotate(28 62 284)"/></g>
+        <path d="M32 302H68L62 336H38Z" fill="#AE4E2C"/>
+        <!-- therapist on a stool -->
+        <g transform="translate(18 0)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="M366 288H412M389 290V334" stroke="#8FA6A2" stroke-width="7"/>
+          <path d="M388 276H346V328H334" stroke="#4F6F6A" stroke-width="22"/>
+          <path d="M386 270L376 214" stroke="#7FB5A8" stroke-width="34"/>
+          <circle cx="371" cy="177" r="20" fill="#F1ECDE"/>
+          <path d="M353 172C354 152 388 150 392 176C380 172 366 168 353 172Z" fill="#6B3F2E"/>
+          <circle cx="393" cy="164" r="9" fill="#6B3F2E"/>
+        </g>
         <g fill="none" stroke="#8FA6A2" stroke-width="7" stroke-linecap="round" opacity=".45">
           <path d="M82 92V232H212M96 232V330M198 232V330"/>
         </g>
@@ -395,6 +414,8 @@
           <path d="M244 325H274" stroke="#F1ECDE" stroke-width="20" stroke-linecap="round" fill="none"/>
         </g>
         <circle cx="244" cy="210" r="13" fill="#AE4E2C" stroke="#F1ECDE" stroke-width="4"/>
+        <path id="arm" d="M392 222Q336 290 244 290" fill="none" stroke="#7FB5A8" stroke-width="13" stroke-linecap="round"/>
+        <circle id="hand" cx="244" cy="290" r="10" fill="#F1ECDE" stroke="#10302D" stroke-width="2"/>
       </svg>
       <div class="rom-readout">
         <div class="deg" id="kneeDeg">90°</div>
@@ -634,8 +655,14 @@ document.querySelectorAll('.rev-nav button').forEach(function(b){
 
 <script>
 (function(){
-  var shin=document.getElementById('shin'), out=document.getElementById('kneeDeg');
-  function set(a){ shin.setAttribute('transform','rotate('+(-a)+' 244 210)'); out.textContent=Math.round(90+a)+'°'; }
+  var shin=document.getElementById('shin'), out=document.getElementById('kneeDeg'),
+      arm=document.getElementById('arm'), hand=document.getElementById('hand');
+  document.getElementById('wallLogo').setAttribute('href', document.querySelector('.logo .mark').src);
+  function set(a){ shin.setAttribute('transform','rotate('+(-a)+' 244 210)'); out.textContent=Math.round(90+a)+'°';
+    // therapist's hand follows the lower leg
+    var r=a*Math.PI/180, x=244+82*Math.sin(r), y=210+82*Math.cos(r);
+    hand.setAttribute('cx',x); hand.setAttribute('cy',y);
+    arm.setAttribute('d','M392 222Q'+((392+x)/2+6)+' '+(y+26)+' '+x+' '+y); }
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ set(60); return; }
   requestAnimationFrame(function f(t){ set(80*(1-Math.cos(t/5000*2*Math.PI))/2); requestAnimationFrame(f); });
 })();
